@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#faf7f1"><title>Restaurante demo · Carta</title>
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#faf7f1;color:#2b2620;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.cab{padding:22px 20px 6px;max-width:680px;margin:0 auto}.cab h1{margin:0;font:400 28px/1.15 Georgia,"Times New Roman",serif}
+.cab p{margin:4px 0 0;color:#8a8070;font-size:13.5px}
+.fijo{position:sticky;top:0;z-index:2;background:#faf7f1;border-bottom:1px solid #ece6da}
+.in{max-width:680px;margin:0 auto;padding:10px 16px 12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;border-radius:99px;background:#efe9de;color:#2b2620;font:inherit;font-size:15px;padding:0 18px;min-height:44px}
+.tabs button[aria-selected=true]{background:#2b2620;color:#fff}
+.busca{margin-top:10px;display:flex;align-items:center;background:#efe9de;border-radius:14px;padding:0 6px 0 14px}
+.busca input{flex:1;border:0;background:none;font:inherit;font-size:16px;min-height:48px;color:#2b2620;outline:none;min-width:0}
+.tres{position:relative;width:44px;height:44px;border:0;border-radius:12px;background:none;color:#2b2620;font-size:20px;display:grid;place-items:center}
+.tres.on{background:#2b2620;color:#fff}.tres b{position:absolute;top:-3px;right:-3px;background:#e0612f;color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center}
+.pref{max-width:648px;margin:10px auto 0;margin-left:max(16px,calc(50% - 324px));margin-right:max(16px,calc(50% - 324px));background:#fff;border:1px solid #ece6da;border-radius:16px;padding:12px}.pref[hidden]{display:none}
+.pref p{margin:0 0 8px;color:#8a8070;font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid #e2dacb;background:#fff;border-radius:99px;font:inherit;font-size:14px;padding:0 14px;min-height:42px;color:#2b2620}
+.chips button[hidden]{display:none}.chips .mas{border-style:dashed;color:#8a8070}.chips button[aria-pressed=true]{background:#fff1ec;border-color:#e0612f;color:#b8461b}
+main{max-width:680px;margin:0 auto;padding:0 0 40px}
+h2{font:400 20px Georgia,serif;margin:0;padding:22px 20px 4px}
+.pl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 20px;border-bottom:1px solid #ece6da}
+.pl b{font-weight:500}.pl .pr{font-weight:600;white-space:nowrap}.pl .d{grid-column:1/-1;color:#7d7366;font-size:14px}
+.al{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.al span{font-size:11.5px;border:1px solid #e2dacb;border-radius:6px;padding:0 6px;color:#6b6255}
+.pl.apagado{opacity:.38}.pl.apagado .d.lleva{color:#b8461b}
+.pl.ago .pr{text-decoration:line-through;color:#9a9083}.pl.ago b{color:#9a9083}
+.menu{margin:18px 16px;border:1px dashed #c9bda8;border-radius:18px;padding:18px;text-align:center;background:#fff}
+.menu h2{padding:0}.menu .pr{font:400 30px Georgia,serif;margin:6px 0 4px}
+.menu h3{margin:16px 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a8070;font-weight:600}.menu div{font-size:16.5px;margin:3px 0}
+.menu small{display:block;color:#8a8070;margin-top:14px;font-size:13.5px}
+.vacio{padding:30px 20px;color:#8a8070;text-align:center}
+.aviso{margin:18px 20px 0;font-size:13px;color:#b8461b}
+footer{max-width:680px;margin:0 auto;padding:10px 20px 40px;color:#9a9083;font-size:12.5px}
+</style></head><body>
+<header class="cab"><h1 id="nom"></h1><p id="sub"></p></header>
+<div class="fijo"><div class="in">
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="busca"><input id="q" type="search" placeholder="Buscar un plato…" aria-label="Buscar un plato" autocomplete="off">
+<button class="tres" id="tres" type="button" aria-expanded="false" aria-controls="pref" aria-label="Preferencias de alérgenos">☰</button></div>
+</div></div>
+<div class="pref" id="pref" hidden><p>No quiero que lleve…</p><div class="chips" id="chips"></div></div>
+<main id="lista"></main>
+<footer><span id="fecha"></span> Si tienes una alergia o intolerancia, pregunta siempre al personal antes de pedir.</footer>
+<script id="datos" type="application/json">{"nombre":"Restaurante demo","secciones":[],"menu":null,"mesas":{"m-mesa-1":"Mesa 1","m-mesa-3":"Mesa 3","m-mesa-4":"Mesa 4","m-mesa-5":"Mesa 5","m-mesa-6":"Mesa 6","m-mesa-7":"Mesa 7","m-mesa-8":"Mesa 8","m-mesa-11":"Mesa 11","m-mesa-12":"Mesa 12","m-mesa-13":"Mesa 13","m-mesa-14":"Mesa 14","m-mesa-15":"Mesa 15","m-mesa-16":"Mesa 16","m-barra-1":"Barra 1","m-barra-2":"Barra 2","m-barra-3":"Barra 3","m-barra-4":"Barra 4","m-barra-5":"Barra 5","m-barra-6":"Barra 6","m-mesa-21":"Mesa 21","m-mesa-22":"Mesa 22","mmxgkk626xukw":"Mesa 23","mmxgklrr7ikwt":"Mesa 24"},"alergenos":[["gluten","Gluten"],["crustaceos","Crustáceos"],["huevo","Huevo"],["pescado","Pescado"],["cacahuetes","Cacahuetes"],["soja","Soja"],["leche","Leche"],["frutos_cascara","Frutos de cáscara"],["apio","Apio"],["mostaza","Mostaza"],["sesamo","Sésamo"],["sulfitos","Sulfitos"],["altramuces","Altramuces"],["moluscos","Moluscos"]],"fecha":"10 de diciembre de 2026"}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('datos').textContent);
+var nomA={};D.alergenos.forEach(function(a){nomA[a[0]]=a[1]});
+var sinA={},pest='comida',q='';
+var e=function(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+var eur=function(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' \u20ac'};
+var norm=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
+document.getElementById('nom').textContent=D.nombre;document.title=D.nombre+' \u00b7 Carta';
+var m=new URLSearchParams(location.search).get('m');
+document.getElementById('sub').textContent=(m&&D.mesas[m]?D.mesas[m]+' \u00b7 ':'')+'Precios con IVA';
+if(D.fecha)document.getElementById('fecha').textContent='Actualizada el '+D.fecha+'.';
+var P=[];if(D.secciones.some(function(s){return s.pestana==='comida'}))P.push(['comida','Comida']);
+if(D.secciones.some(function(s){return s.pestana==='bebidas'}))P.push(['bebidas','Bebidas']);
+if(D.menu)P.push(['menu','Men\u00fa del d\u00eda']);
+if(P.length&&!P.some(function(p){return p[0]===pest}))pest=P[0][0];
+var tabs=document.getElementById('tabs');
+function pintaTabs(){tabs.textContent='';P.forEach(function(p){var b=e('button',null,p[1]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',p[0]===pest);b.onclick=function(){pest=p[0];pintaTabs();pinta();window.scrollTo(0,0)};tabs.appendChild(b)})}
+var chips=document.getElementById('chips');
+var prim=['gluten','leche','huevo','frutos_cascara','pescado','crustaceos'];
+var orden=D.alergenos.slice().sort(function(x,y){var i=prim.indexOf(x[0]),j=prim.indexOf(y[0]);return (i<0?99:i)-(j<0?99:j)});
+var resto=[];
+orden.forEach(function(a,i){var b=e('button',null,'Sin '+a[1].toLowerCase());b.type='button';b.setAttribute('aria-pressed','false');
+b.onclick=function(){sinA[a[0]]=!sinA[a[0]];b.setAttribute('aria-pressed',!!sinA[a[0]]);marca();pinta()};if(i>=prim.length){b.hidden=true;resto.push(b)}chips.appendChild(b)});
+var mas=e('button','mas','Ver los 14');mas.type='button';mas.onclick=function(){resto.forEach(function(b){b.hidden=false});mas.remove()};chips.appendChild(mas);
+var tres=document.getElementById('tres'),pref=document.getElementById('pref');
+tres.onclick=function(){pref.hidden=!pref.hidden;tres.setAttribute('aria-expanded',!pref.hidden);marca()};
+function marca(){var n=Object.keys(sinA).filter(function(k){return sinA[k]}).length;tres.textContent='\u2630';tres.classList.toggle('on',n>0||!pref.hidden);if(n){var b=e('b',null,String(n));tres.appendChild(b)}}
+document.getElementById('q').oninput=function(ev){q=norm(ev.target.value);pinta()};
+var lista=document.getElementById('lista');
+function pinta(){lista.textContent='';var hay=0;var filtro=Object.keys(sinA).filter(function(k){return sinA[k]});
+if(pest==='menu'&&!q){var me=D.menu,c=e('section','menu');c.appendChild(e('h2',null,'Men\u00fa del d\u00eda'));c.appendChild(e('div','pr',eur(me.p)));
+me.g.forEach(function(g){if(g.t)c.appendChild(e('h3',null,g.t));g.l.forEach(function(x){c.appendChild(e('div',null,x))})});if(me.nota)c.appendChild(e('small',null,me.nota));lista.appendChild(c);return}
+D.secciones.forEach(function(s){if(!q&&s.pestana!==pest)return;
+var ps=s.platos.filter(function(p){return !q||norm(p.n+' '+p.d).indexOf(q)>=0});if(!ps.length)return;
+lista.appendChild(e('h2',null,s.texto));
+ps.forEach(function(p){hay++;var lleva=filtro.filter(function(k){return p.a.indexOf(k)>=0});
+var d=e('div','pl'+(p.x?' ago':'')+(lleva.length?' apagado':''));d.appendChild(e('b',null,p.n));d.appendChild(e('span','pr',eur(p.p)));
+if(lleva.length)d.appendChild(e('span','d lleva','Lleva '+lleva.map(function(k){return nomA[k].toLowerCase()}).join(', ')));
+else if(p.x)d.appendChild(e('span','d','Agotado hoy'));else if(p.d)d.appendChild(e('span','d',p.d));
+if(p.a.length){var al=e('div','al');p.a.forEach(function(k){al.appendChild(e('span',null,nomA[k].toLowerCase()))});d.appendChild(al)}
+lista.appendChild(d)})});
+if(!hay)lista.appendChild(e('p','vacio',q?'No hay ning\u00fan plato con \u00ab'+document.getElementById('q').value+'\u00bb.':'Todav\u00eda no hay nada en esta parte de la carta.'));
+if(filtro.length&&hay){var av=e('p','aviso','Pregunta siempre al personal si tienes una alergia: puede haber trazas.');lista.appendChild(av)}}
+pintaTabs();marca();pinta();
+})();
+</script></body></html>
