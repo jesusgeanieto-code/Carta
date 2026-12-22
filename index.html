@@ -6,6 +6,9 @@
 body{margin:0;background:#faf7f1;color:#2b2620;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 .cab{padding:22px 20px 6px;max-width:680px;margin:0 auto}.cab h1{margin:0;font:400 28px/1.15 Georgia,"Times New Roman",serif}
 .cab p{margin:4px 0 0;color:#8a8070;font-size:13.5px}
+.nomf{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.nomf h1{min-width:0;overflow-wrap:anywhere}
+.idi{flex:none;display:flex;background:#efe9de;border-radius:13px;padding:3px}.idi[hidden]{display:none}
+.idi button{border:0;background:none;color:#2b2620;font:inherit;font-size:15px;min-width:44px;height:44px;border-radius:10px}.idi button[aria-pressed=true]{background:#2b2620;color:#fff}
 .fijo{position:sticky;top:0;z-index:2;background:#faf7f1;border-bottom:1px solid #ece6da}
 .in{max-width:680px;margin:0 auto;padding:10px 16px 12px}
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
@@ -45,18 +48,18 @@ h2{font:400 20px Georgia,serif;margin:0;padding:22px 20px 4px}
 .aviso{margin:18px 20px 0;font-size:13px;color:#b8461b}
 footer{max-width:680px;margin:0 auto;padding:10px 20px 40px;color:#9a9083;font-size:12.5px}
 </style></head><body>
-<header class="cab"><h1 id="nom"></h1><p id="sub"></p></header>
+<header class="cab"><div class="nomf"><h1 id="nom"></h1><div class="idi" id="idi" role="group" aria-label="Idioma / Language" hidden><button type="button" lang="es" aria-label="Español">ES</button><button type="button" lang="en" aria-label="English">EN</button></div></div><p id="sub"></p></header>
 <div class="fijo"><div class="in">
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="busca"><input id="q" type="search" placeholder="Buscar un plato…" aria-label="Buscar un plato" autocomplete="off">
 <button class="tres" id="tres" type="button" aria-expanded="false" aria-controls="pref" aria-label="Preferencias de alérgenos">☰</button></div>
 </div></div>
-<div class="pref" id="pref" hidden><p>No quiero que lleve…</p><div class="chips" id="chips"></div></div>
+<div class="pref" id="pref" hidden><p id="prefT"></p><div class="chips" id="chips"></div></div>
 <main id="lista"></main>
-<button class="barra" id="barra" type="button" hidden><span id="barraN"></span><span>Ver mi pedido →</span></button>
-<div class="hoja" id="hoja" hidden role="dialog" aria-label="Mi pedido"><div class="in2"><h2 id="hojaT">Mi pedido</h2><div id="lineas"></div><div class="tot"><span>Total</span><span id="total"></span></div><div class="qrc" id="qr"></div><p><b>Enséñale este código al camarero.</b><br>Él lo escanea y tu pedido entra en cocina. Si quieres cambiar algo, díselo.</p><div class="bts"><button type="button" id="volver">← Seguir mirando la carta</button><button type="button" id="vaciar">Vaciar el pedido</button></div></div></div>
-<footer><span id="fecha"></span> Si tienes una alergia o intolerancia, pregunta siempre al personal antes de pedir.</footer>
-<script id="datos" type="application/json">{"nombre":"Restaurante demo","secciones":[{"texto":"Entrantes","pestana":"comida","platos":[{"i":"xmxhdf17gew2u","n":"Calamares a la andaluza","p":11,"d":"","a":["gluten","moluscos"]},{"i":"xmxhdf17gjwcq","n":"Croquetas de jamón (6 ud)","p":8,"d":"","a":["gluten","leche"]},{"i":"xmxhdf17g9bc3","n":"Ensalada de tomate","p":7.5,"d":"Tomate de temporada y cebolla","a":[]},{"i":"xmxhdf17g7l5i","n":"Patatas bravas","p":6.5,"d":"Salsa brava de la casa y alioli","a":[],"x":1}]},{"texto":"Principales","pestana":"comida","platos":[{"i":"xmxhdf17gwon5","n":"Entrecot a la brasa","p":21,"d":"Con patatas y pimientos","a":[]},{"i":"xmxhdf17h2ojf","n":"Hamburguesa de la casa","p":13.5,"d":"","a":["gluten","huevo","leche"]},{"i":"xmxhdf17hvmuq","n":"Lubina a la sal","p":19.5,"d":"","a":["pescado"]}]},{"texto":"Postres","pestana":"comida","platos":[{"i":"xmxhdf17hjinz","n":"Flan casero","p":4.5,"d":"","a":["huevo","leche"]},{"i":"xmxhdf17hhljz","n":"Fruta del tiempo","p":4,"d":"","a":[]},{"i":"xmxhdf17hpo9e","n":"Tarta de queso","p":5.5,"d":"","a":["gluten","huevo","leche"]}]},{"texto":"Bebidas","pestana":"bebidas","platos":[{"i":"xmxhdf17f0y9w","n":"Agua grande","p":2.8,"d":"","a":[]},{"i":"xmxhdf17ffn31","n":"Caña","p":2.5,"d":"","a":["gluten"]},{"i":"xmxhdf17gpb58","n":"Refresco","p":2.8,"d":"","a":[]}]},{"texto":"Vinos","pestana":"bebidas","platos":[{"i":"xmxhdf17g0lys","n":"Tinto de la casa (copa)","p":3.2,"d":"","a":["sulfitos"]}]},{"texto":"Cafés e infusiones","pestana":"bebidas","platos":[{"i":"xmxhdf17ght6a","n":"Café con leche","p":1.8,"d":"","a":["leche"]}]}],"menu":null,"mesas":{"m-barra-1":"Barra 1","m-barra-2":"Barra 2","m-barra-3":"Barra 3","m-barra-4":"Barra 4","m-barra-5":"Barra 5","m-barra-6":"Barra 6","m-mesa-1":"Mesa 1","mmxhhq8yodqgl":"Mesa 2","mmxhhq9a2ohkq":"Mesa 3","mmxhhqa63nrc9":"Mesa 4","mmxhhqzvrw1c1":"Mesa 5","mmxhhr3889j1d":"Mesa 6"},"alergenos":[["gluten","Gluten"],["crustaceos","Crustáceos"],["huevo","Huevo"],["pescado","Pescado"],["cacahuetes","Cacahuetes"],["soja","Soja"],["leche","Leche"],["frutos_cascara","Frutos de cáscara"],["apio","Apio"],["mostaza","Mostaza"],["sesamo","Sésamo"],["sulfitos","Sulfitos"],["altramuces","Altramuces"],["moluscos","Moluscos"]],"fecha":"11 de diciembre de 2026"}</script>
+<button class="barra" id="barra" type="button" hidden><span id="barraN"></span><span id="barraV"></span></button>
+<div class="hoja" id="hoja" hidden role="dialog" aria-label="Mi pedido"><div class="in2"><h2 id="hojaT">Mi pedido</h2><div id="lineas"></div><div class="tot"><span id="totT">Total</span><span id="total"></span></div><div class="qrc" id="qr"></div><p><b id="qr1"></b><br><span id="qr2"></span></p><div class="bts"><button type="button" id="volver"></button><button type="button" id="vaciar"></button></div></div></div>
+<footer><span id="fecha"></span> <span id="pie"></span></footer>
+<script id="datos" type="application/json">{"nombre":"Restaurante demo","secciones":[{"texto":"Bebidas","pestana":"bebidas","platos":[{"i":"xmxhdf17f0y9w","n":"Agua grande","p":2.8,"d":"","a":[]},{"i":"xmxhdf17ffn31","n":"Caña","p":2.5,"d":"","a":["gluten"]},{"i":"xmxhdf17gpb58","n":"Refresco","p":2.8,"d":"","a":[]}],"e":"Drinks"},{"texto":"Vinos","pestana":"bebidas","platos":[{"i":"xmxhdf17g0lys","n":"Tinto de la casa (copa)","p":3.2,"d":"","a":["sulfitos"]}],"e":"Wines"},{"texto":"Cafés e infusiones","pestana":"bebidas","platos":[{"i":"xmxhdf17ght6a","n":"Café con leche","p":1.8,"d":"","a":["leche"]}],"e":"Coffee and tea"},{"texto":"Entrantes","pestana":"comida","platos":[{"i":"xmxhdf17gew2u","n":"Calamares a la andaluza","p":11,"d":"","a":["gluten","moluscos"]},{"i":"xmxhdf17gjwcq","n":"Croquetas de jamón (6 ud)","p":8,"d":"","a":["gluten","leche"]},{"i":"xmxhdf17g9bc3","n":"Ensalada de tomate","p":7.5,"d":"Tomate de temporada y cebolla","a":[]},{"i":"xmxhdf17g7l5i","n":"Patatas bravas","p":6.5,"d":"Salsa brava de la casa y alioli","a":[],"x":1}],"e":"Starters"},{"texto":"Principales","pestana":"comida","platos":[{"i":"xmxhdf17gwon5","n":"Entrecot a la brasa","p":21,"d":"Con patatas y pimientos","a":[]},{"i":"xmxhdf17h2ojf","n":"Hamburguesa de la casa","p":13.5,"d":"","a":["gluten","huevo","leche"]},{"i":"xmxhdf17hvmuq","n":"Lubina a la sal","p":19.5,"d":"","a":["pescado"]}],"e":"Mains"},{"texto":"Postres","pestana":"comida","platos":[{"i":"xmxhdf17hjinz","n":"Flan casero","p":4.5,"d":"","a":["huevo","leche"]},{"i":"xmxhdf17hhljz","n":"Fruta del tiempo","p":4,"d":"","a":[]},{"i":"xmxhdf17hpo9e","n":"Tarta de queso","p":5.5,"d":"","a":["gluten","huevo","leche"]}],"e":"Desserts"}],"menu":null,"mesas":{"m-barra-1":"Barra 1","m-barra-2":"Barra 2","m-barra-3":"Barra 3","m-barra-4":"Barra 4","m-barra-5":"Barra 5","m-barra-6":"Barra 6","m-mesa-1":"Mesa 1","mmxhhq8yodqgl":"Mesa 2","mmxhhq9a2ohkq":"Mesa 3","mmxhhqa63nrc9":"Mesa 4","mmxhhqzvrw1c1":"Mesa 5","mmxhhr3889j1d":"Mesa 6"},"alergenos":[["gluten","Gluten"],["crustaceos","Crustáceos"],["huevo","Huevo"],["pescado","Pescado"],["cacahuetes","Cacahuetes"],["soja","Soja"],["leche","Leche"],["frutos_cascara","Frutos de cáscara"],["apio","Apio"],["mostaza","Mostaza"],["sesamo","Sésamo"],["sulfitos","Sulfitos"],["altramuces","Altramuces"],["moluscos","Moluscos"]],"fecha":"22 de diciembre de 2026"}</script>
 <script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2358,61 +2361,73 @@ var qrcode = function() {
 <script>
 (function(){
 var D=JSON.parse(document.getElementById('datos').textContent);
-var nomA={};D.alergenos.forEach(function(a){nomA[a[0]]=a[1]});
-var sinA={},pest='comida',q='',ped={},PEDIR=typeof qrcode==='function';
+var TX={es:{iva:'Precios con IVA',act:'Actualizada el ',comida:'Comida',bebidas:'Bebidas',menu:'Menú del día',busca:'Buscar un plato…',pref:'Preferencias de alérgenos',noq:'No quiero que lleve…',sin:'Sin ',mas:'Ver los 14',lleva:'Lleva ',ago:'Agotado hoy',quitar:'Quitar uno',otro:'Añadir otro',add:'+ Añadir',nada:'Todavía no hay nada en esta parte de la carta.',no1:'No hay ningún plato con «',no2:'».',traz:'Pregunta siempre al personal si tienes una alergia: puede haber trazas.',uno:' plato · ',varios:' platos · ',ver:'Ver mi pedido →',ped:'Mi pedido',tot:'Total',qr1:'Enséñale este código al camarero.',qr2:'Él lo escanea y tu pedido entra en cocina. Si quieres cambiar algo, díselo.',cod:'Código de tu pedido',volver:'← Seguir mirando la carta',vaciar:'Vaciar el pedido',pie:'Si tienes una alergia o intolerancia, pregunta siempre al personal antes de pedir.',carta:'Carta'},
+en:{iva:'VAT included',act:'Updated on ',comida:'Food',bebidas:'Drinks',menu:'Set menu',busca:'Search the menu…',pref:'Allergen preferences',noq:'I don\u2019t want it to contain…',sin:'No ',mas:'See all 14',lleva:'Contains ',ago:'Sold out today',quitar:'Remove one',otro:'Add another',add:'+ Add',nada:'There is nothing in this part of the menu yet.',no1:'No dishes match “',no2:'”.',traz:'Always ask our staff if you have an allergy: there may be traces.',uno:' item · ',varios:' items · ',ver:'View my order →',ped:'My order',tot:'Total',qr1:'Show this code to your waiter.',qr2:'They scan it and your order goes to the kitchen. If you want to change anything, just tell them.',cod:'Your order code',volver:'← Back to the menu',vaciar:'Clear my order',pie:'If you have an allergy or intolerance, always ask our staff before ordering.',carta:'Menu'}};
+var I='es';if(D.idi){try{if(localStorage.getItem('idioma')==='en')I='en'}catch(x){}}
+var T=function(k){return TX[I][k]};
+var id=function(x){return document.getElementById(x)};
+var nomE={};D.alergenos.forEach(function(a){nomE[a[0]]=a[1]});
+var nomA=function(k){return ((I==='en'&&D.alergenosEn&&D.alergenosEn[k])||nomE[k]).toLowerCase()};
+var sinA={},pest='bebidas',q='',ped={},PEDIR=typeof qrcode==='function';
 var todos={};D.secciones.forEach(function(s){s.platos.forEach(function(p){if(p.i)todos[p.i]=p})});
 try{ped=JSON.parse(sessionStorage.getItem('pedido')||'{}')||{}}catch(x){ped={}}Object.keys(ped).forEach(function(k){if(!todos[k]||todos[k].x)delete ped[k]});
 var e=function(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
-var eur=function(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' \u20ac'};
+var tx=function(t,c,es,en){var u=I==='en'&&en;var n=e(t,c,u||es);if(I==='en'&&!u)n.lang='es';return n};
+var eur=function(n){var o={minimumFractionDigits:2,maximumFractionDigits:2};return I==='en'?'\u20ac'+n.toLocaleString('en-GB',o):n.toLocaleString('es-ES',o)+' \u20ac'};
 var norm=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
-document.getElementById('nom').textContent=D.nombre;document.title=D.nombre+' \u00b7 Carta';
 var m=new URLSearchParams(location.search).get('m');
-document.getElementById('sub').textContent=(m&&D.mesas[m]?D.mesas[m]+' \u00b7 ':'')+'Precios con IVA';
-if(D.fecha)document.getElementById('fecha').textContent='Actualizada el '+D.fecha+'.';
-var P=[];if(D.secciones.some(function(s){return s.pestana==='comida'}))P.push(['comida','Comida']);
-if(D.secciones.some(function(s){return s.pestana==='bebidas'}))P.push(['bebidas','Bebidas']);
-if(D.menu)P.push(['menu','Men\u00fa del d\u00eda']);
-if(P.length&&!P.some(function(p){return p[0]===pest}))pest=P[0][0];
-var tabs=document.getElementById('tabs');
-function pintaTabs(){tabs.textContent='';P.forEach(function(p){var b=e('button',null,p[1]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',p[0]===pest);b.onclick=function(){pest=p[0];pintaTabs();pinta();window.scrollTo(0,0)};tabs.appendChild(b)})}
-var chips=document.getElementById('chips');
+var P=[];if(D.secciones.some(function(s){return s.pestana==='bebidas'}))P.push('bebidas');
+if(D.secciones.some(function(s){return s.pestana==='comida'}))P.push('comida');
+if(D.menu)P.push('menu');
+if(P.length&&P.indexOf(pest)<0)pest=P[0];
+var tabs=id('tabs');
+function pintaTabs(){tabs.textContent='';P.forEach(function(p){var b=e('button',null,T(p));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',p===pest);b.onclick=function(){pest=p;pintaTabs();pinta();window.scrollTo(0,0)};tabs.appendChild(b)})}
+var chips=id('chips'),ver14=false;
 var prim=['gluten','leche','huevo','frutos_cascara','pescado','crustaceos'];
 var orden=D.alergenos.slice().sort(function(x,y){var i=prim.indexOf(x[0]),j=prim.indexOf(y[0]);return (i<0?99:i)-(j<0?99:j)});
-var resto=[];
-orden.forEach(function(a,i){var b=e('button',null,'Sin '+a[1].toLowerCase());b.type='button';b.setAttribute('aria-pressed','false');
-b.onclick=function(){sinA[a[0]]=!sinA[a[0]];b.setAttribute('aria-pressed',!!sinA[a[0]]);marca();pinta()};if(i>=prim.length){b.hidden=true;resto.push(b)}chips.appendChild(b)});
-var mas=e('button','mas','Ver los 14');mas.type='button';mas.onclick=function(){resto.forEach(function(b){b.hidden=false});mas.remove()};chips.appendChild(mas);
-var tres=document.getElementById('tres'),pref=document.getElementById('pref');
+function pintaChips(){chips.textContent='';orden.forEach(function(a,i){if(i>=prim.length&&!ver14&&!sinA[a[0]])return;var b=e('button',null,T('sin')+nomA(a[0]));b.type='button';b.setAttribute('aria-pressed',!!sinA[a[0]]);
+b.onclick=function(){sinA[a[0]]=!sinA[a[0]];b.setAttribute('aria-pressed',!!sinA[a[0]]);marca();pinta()};chips.appendChild(b)});
+if(!ver14){var mas=e('button','mas',T('mas'));mas.type='button';mas.onclick=function(){ver14=true;pintaChips()};chips.appendChild(mas)}}
+var tres=id('tres'),pref=id('pref');
 tres.onclick=function(){pref.hidden=!pref.hidden;tres.setAttribute('aria-expanded',!pref.hidden);marca()};
 function marca(){var n=Object.keys(sinA).filter(function(k){return sinA[k]}).length;tres.textContent='\u2630';tres.classList.toggle('on',n>0||!pref.hidden);if(n){var b=e('b',null,String(n));tres.appendChild(b)}}
-document.getElementById('q').oninput=function(ev){q=norm(ev.target.value);pinta()};
-var lista=document.getElementById('lista');
+id('q').oninput=function(ev){q=norm(ev.target.value);pinta()};
+var lista=id('lista');
 function pinta(){lista.textContent='';var hay=0;var filtro=Object.keys(sinA).filter(function(k){return sinA[k]});
-if(pest==='menu'&&!q){var me=D.menu,c=e('section','menu');c.appendChild(e('h2',null,'Men\u00fa del d\u00eda'));c.appendChild(e('div','pr',eur(me.p)));
-me.g.forEach(function(g){if(g.t)c.appendChild(e('h3',null,g.t));g.l.forEach(function(x){c.appendChild(e('div',null,x))})});if(me.nota)c.appendChild(e('small',null,me.nota));lista.appendChild(c);return}
+if(pest==='menu'&&!q){var me=D.menu,c=e('section','menu');c.appendChild(e('h2',null,T('menu')));c.appendChild(e('div','pr',eur(me.p)));
+me.g.forEach(function(g){var ge=g.e||[null,[]];if(g.t)c.appendChild(tx('h3',null,g.t,ge[0]));g.l.forEach(function(x,i){c.appendChild(tx('div',null,x,ge[1][i]))})});if(me.nota)c.appendChild(tx('small',null,me.nota,me.e));lista.appendChild(c);return}
 D.secciones.forEach(function(s){if(!q&&s.pestana!==pest)return;
-var ps=s.platos.filter(function(p){return !q||norm(p.n+' '+p.d).indexOf(q)>=0});if(!ps.length)return;
-lista.appendChild(e('h2',null,s.texto));
-ps.forEach(function(p){hay++;var lleva=filtro.filter(function(k){return p.a.indexOf(k)>=0});
-var d=e('div','pl'+(p.x?' ago':'')+(lleva.length?' apagado':''));d.appendChild(e('b',null,p.n));d.appendChild(e('span','pr',eur(p.p)));
-if(lleva.length)d.appendChild(e('span','d lleva','Lleva '+lleva.map(function(k){return nomA[k].toLowerCase()}).join(', ')));
-else if(p.x)d.appendChild(e('span','d','Agotado hoy'));else if(p.d)d.appendChild(e('span','d',p.d));
-if(p.a.length){var al=e('div','al');p.a.forEach(function(k){al.appendChild(e('span',null,nomA[k].toLowerCase()))});d.appendChild(al)}
-if(PEDIR&&p.i&&!p.x){var c=e('div','cnt'),n=ped[p.i]||0;if(n){var bm=e('button',null,'−');bm.type='button';bm.setAttribute('aria-label','Quitar uno');bm.onclick=function(){cambia(p.i,-1)};var bp=e('button',null,'+');bp.type='button';bp.setAttribute('aria-label','Añadir otro');bp.onclick=function(){cambia(p.i,1)};c.appendChild(bm);c.appendChild(e('span',null,String(n)));c.appendChild(bp)}else{var ba=e('button','add','+ Añadir');ba.type='button';ba.onclick=function(){cambia(p.i,1)};c.appendChild(ba)}d.appendChild(c)}
+var ps=s.platos.filter(function(p){return !q||norm(p.n+' '+p.d+' '+(p.e?p.e.join(' '):'')).indexOf(q)>=0});if(!ps.length)return;
+lista.appendChild(tx('h2',null,s.texto,s.e));
+ps.forEach(function(p){hay++;var pe=p.e||[],lleva=filtro.filter(function(k){return p.a.indexOf(k)>=0});
+var d=e('div','pl'+(p.x?' ago':'')+(lleva.length?' apagado':''));d.appendChild(tx('b',null,p.n,pe[0]));d.appendChild(e('span','pr',eur(p.p)));
+if(lleva.length)d.appendChild(e('span','d lleva',T('lleva')+lleva.map(nomA).join(', ')));
+else if(p.x)d.appendChild(e('span','d',T('ago')));else if(p.d)d.appendChild(tx('span','d',p.d,pe[1]));
+if(p.a.length){var al=e('div','al');p.a.forEach(function(k){al.appendChild(e('span',null,nomA(k)))});d.appendChild(al)}
+if(PEDIR&&p.i&&!p.x){var c=e('div','cnt'),n=ped[p.i]||0;if(n){var bm=e('button',null,'−');bm.type='button';bm.setAttribute('aria-label',T('quitar'));bm.onclick=function(){cambia(p.i,-1)};var bp=e('button',null,'+');bp.type='button';bp.setAttribute('aria-label',T('otro'));bp.onclick=function(){cambia(p.i,1)};c.appendChild(bm);c.appendChild(e('span',null,String(n)));c.appendChild(bp)}else{var ba=e('button','add',T('add'));ba.type='button';ba.onclick=function(){cambia(p.i,1)};c.appendChild(ba)}d.appendChild(c)}
 lista.appendChild(d)})});
-if(!hay)lista.appendChild(e('p','vacio',q?'No hay ning\u00fan plato con \u00ab'+document.getElementById('q').value+'\u00bb.':'Todav\u00eda no hay nada en esta parte de la carta.'));
-if(filtro.length&&hay){var av=e('p','aviso','Pregunta siempre al personal si tienes una alergia: puede haber trazas.');lista.appendChild(av)}}
+if(!hay)lista.appendChild(e('p','vacio',q?T('no1')+id('q').value+T('no2'):T('nada')));
+if(filtro.length&&hay)lista.appendChild(e('p','aviso',T('traz')))}
 function unid(){var t=0;Object.keys(ped).forEach(function(k){t+=ped[k]});return t}
 function total(){var t=0;Object.keys(ped).forEach(function(k){t+=todos[k].p*ped[k]});return Math.round(t*100)/100}
 function cambia(id,d){ped[id]=Math.max(0,Math.min(99,(ped[id]||0)+d));if(!ped[id])delete ped[id];try{sessionStorage.setItem('pedido',JSON.stringify(ped))}catch(x){}pinta();barra()}
-var bar=document.getElementById('barra'),hoja=document.getElementById('hoja');
-function barra(){var u=unid();bar.hidden=!u;document.body.classList.toggle('con-barra',!!u);if(u)document.getElementById('barraN').textContent=u+(u===1?' plato · ':' platos · ')+eur(total())}
-bar.onclick=function(){var l=document.getElementById('lineas');l.textContent='';Object.keys(ped).forEach(function(k){var r=e('div','li');r.appendChild(e('span',null,ped[k]+' × '+todos[k].n));r.appendChild(e('span',null,eur(todos[k].p*ped[k])));l.appendChild(r)});
-document.getElementById('total').textContent=eur(total());document.getElementById('hojaT').textContent='Mi pedido'+(m&&D.mesas[m]?' · '+D.mesas[m]:'');
+var bar=id('barra'),hoja=id('hoja');
+function barra(){var u=unid();bar.hidden=!u;document.body.classList.toggle('con-barra',!!u);if(u)id('barraN').textContent=u+(u===1?T('uno'):T('varios'))+eur(total())}
+bar.onclick=function(){var l=id('lineas');l.textContent='';Object.keys(ped).forEach(function(k){var r=e('div','li'),p=todos[k];r.appendChild(e('span',null,ped[k]+' × '+((I==='en'&&p.e&&p.e[0])||p.n)));r.appendChild(e('span',null,eur(p.p*ped[k])));l.appendChild(r)});
+id('total').textContent=eur(total());id('hojaT').textContent=T('ped')+(m&&D.mesas[m]?' · '+D.mesas[m]:'');
 var cod='P1||'+Object.keys(ped).map(function(k){return k+'*'+ped[k]}).join(',');
-var q2=qrcode(0,'M');q2.addData(cod);q2.make();var nm=q2.getModuleCount(),k=8,cv=document.createElement('canvas'),g=cv.getContext('2d');cv.width=cv.height=(nm+4)*k;g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#000';for(var y=0;y<nm;y++)for(var x=0;x<nm;x++)if(q2.isDark(y,x))g.fillRect((x+2)*k,(y+2)*k,k,k);cv.setAttribute('role','img');cv.setAttribute('aria-label','Código de tu pedido');var qc=document.getElementById('qr');qc.textContent='';qc.appendChild(cv);hoja.hidden=false;window.scrollTo(0,0)};
-document.getElementById('volver').onclick=function(){hoja.hidden=true};
-document.getElementById('vaciar').onclick=function(){ped={};try{sessionStorage.removeItem('pedido')}catch(x){}hoja.hidden=true;pinta();barra()};
-pintaTabs();marca();pinta();barra();
+var q2=qrcode(0,'M');q2.addData(cod);q2.make();var nm=q2.getModuleCount(),k=8,cv=document.createElement('canvas'),g=cv.getContext('2d');cv.width=cv.height=(nm+4)*k;g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#000';for(var y=0;y<nm;y++)for(var x=0;x<nm;x++)if(q2.isDark(y,x))g.fillRect((x+2)*k,(y+2)*k,k,k);cv.setAttribute('role','img');cv.setAttribute('aria-label',T('cod'));var qc=id('qr');qc.textContent='';qc.appendChild(cv);hoja.hidden=false;window.scrollTo(0,0)};
+id('volver').onclick=function(){hoja.hidden=true};
+id('vaciar').onclick=function(){ped={};try{sessionStorage.removeItem('pedido')}catch(x){}hoja.hidden=true;pinta();barra()};
+var bi=id('idi').children;
+function pintaTodo(){document.documentElement.lang=I;id('nom').textContent=D.nombre;document.title=D.nombre+' \u00b7 '+T('carta');
+id('sub').textContent=(m&&D.mesas[m]?D.mesas[m]+' \u00b7 ':'')+T('iva');
+var f=I==='en'?D.fechaEn:D.fecha;id('fecha').textContent=f?T('act')+f+'.':'';
+id('q').placeholder=T('busca');id('q').setAttribute('aria-label',T('busca').replace('…',''));tres.setAttribute('aria-label',T('pref'));hoja.setAttribute('aria-label',T('ped'));
+[['prefT','noq'],['barraV','ver'],['totT','tot'],['qr1','qr1'],['qr2','qr2'],['volver','volver'],['vaciar','vaciar'],['pie','pie']].forEach(function(x){id(x[0]).textContent=T(x[1])});
+bi[0].setAttribute('aria-pressed',I==='es');bi[1].setAttribute('aria-pressed',I==='en');
+pintaTabs();pintaChips();marca();pinta();barra()}
+if(D.idi){id('idi').hidden=false;['es','en'].forEach(function(l,i){bi[i].onclick=function(){I=l;try{localStorage.setItem('idioma',l)}catch(x){}pintaTodo()}})}
+pintaTodo();
 })();
 </script></body></html>
